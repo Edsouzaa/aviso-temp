@@ -1,25 +1,21 @@
-import logo from './logo.svg';
+import { useEffect, useState } from 'react';
 import './App.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [visivel, setVisivel] = useState(true);
+
+    useEffect(() =>{
+      const timer = () => {
+        setTimeout(() =>{setVisivel(false)}, 3000
+      )};
+
+      return(() => console.log("Sem timer"), clearTimeout(timer))
+    }, [])
+    return(
+      <div>
+        {visivel && <div>Essa mensagem sumira em 3 segundos</div>}
+      </div>
+    )
 }
 
 export default App;
